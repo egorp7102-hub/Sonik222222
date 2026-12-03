@@ -2,10 +2,13 @@ name: build
 on: [push, workflow_dispatch]
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o "$(ls *.zip | head -n 1)" -d mod
+      - run: unzip -o aura-client-mod.zip -d src_all
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -14,8 +17,14 @@ jobs:
         with:
           gradle-version: '9.2.1'
       - run: gradle build
-        working-directory: mod
+        working-directory: src_all
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install pyinstaller minecraft-launcher-lib
+      - run: python -m PyInstaller --onefile --noconsole --icon=aura.ico --collect-data minecraft_launcher_lib --add-data "../build/libs/aura-client-1.2.0.jar:." --name AuraLauncher AuraLauncher.pyw
+        working-directory: src_all/launcher
       - uses: actions/upload-artifact@v4
         with:
-          name: aura-client
-          path: mod/build/libs/*.jar
+          name: AuraLauncher
+          path: src_all/launcher/dist/AuraLauncher.exe
