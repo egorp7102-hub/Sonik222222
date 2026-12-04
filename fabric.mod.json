@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "aura",
+  "version": "${version}",
+  "name": "Aura Client",
+  "description": "Working ClickGUI, Trails, Camera, Combat & Cosmetics for Fabric 1.21.11",
+  "authors": [
+    "Aura"
+  ],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.aura.AuraClient"
+    ]
+  },
+  "mixins": [
+    "aura.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
